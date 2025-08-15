@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+<style>
+  :root {
+    --bg: #fff;
+    --text: #000;
+    --header: #ccc;
+    --sidebar: #eee;
+  }
+  body.dark {
+    --bg: #121212;
+    --text: #fff;
+    --header: #333;
+    --sidebar: #1e1e1e;
+  }
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: grid;
+    grid-template-areas:
+      "header header"
+      "sidebar main"
+      "footer footer";
+    grid-template-rows: 60px 1fr 40px;
+    grid-template-columns: 200px 1fr;
+    height: 100vh;
+  }
+  header { grid-area: header; background: var(--header); display: flex; justify-content: space-between; align-items: center; padding: 0 10px; }
+  aside { grid-area: sidebar; background: var(--sidebar); padding: 10px; }
+  main { grid-area: main; padding: 10px; }
+  footer { grid-area: footer; background: var(--header); text-align: center; padding: 10px; }
+
+  input[type="checkbox"] { display: none; }
+  label {
+    cursor: pointer;
+    background: #888;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+  }
+  input:checked ~ body { background: red; }
+
+</style>
+</head>
+<body>
+  <header>
+    <h1>Dashboard</h1>
+    <label>
+      <input type="checkbox" id="themeToggle" onchange="document.body.classList.toggle('dark')">
+      Switch Theme
+    </label>
+  </header>
+  <aside>
+    <p>Home</p>
+    <p>Users</p>
+    <p>Settings</p>
+  </aside>
+  <main>
+    <h2>Welcome</h2>
+    <p>Dashboard content goes here...</p>
+  </main>
+  <footer>
+    &copy; 2025 Admin Dashboard
+  </footer>
+</body>
+</html>
